@@ -14,25 +14,15 @@
 const letterConfig = {
     greeting: "Dear Kuttybaby,",
     paragraphs: [
-        "This is a placeholder message. Replace this entire section with your heartfelt words.",
-        "You can add multiple paragraphs here. Each paragraph will be beautifully styled and fade in gently.",
-        "Let your words flow naturally, and they will be presented with care and warmth."
+        "I wish I could give you a physical letter this year, something you could tangibly hold onto, but for now this digital one will have to do.",
+        "I love you so much and I’m endlessly grateful that life brought you to me. You are my everything. My biggest supporter, my toughest coach, and my cutest baby. You’ve shown me what it actually means to live, not just exist. ",
+        "You gave me my desire back. Desire for life. Desire for the future. Desire for love, growth, and possibility. You care about me in a way that is real. You tell me the truth even when it is hard. You push me to be better whether I like it or not. You give me strength in a way no one else ever has.",
+        "You are so incredibly smart, and I love watching the way your brain works. I love how you think, how you analyze things, and how you see the world. Being with you makes me want to think bigger, work harder, and become better. ",
+        "You make my heart flutter and srilalitha throb. You are so fine and you somehow manage to be both comforting and dangerously attractive at the same time. I still get butterflies every time I think about you.",
+        "You deserve everything in this world and everything you are working toward. I know you will get there. I have never doubted that for a second. "
     ],
-    signature: "With all my love,\nYour Name",
-    photos: [
-        {
-            src: "https://via.placeholder.com/300x300?text=Photo+1",
-            alt: "A beautiful memory"
-        },
-        {
-            src: "https://via.placeholder.com/300x300?text=Photo+2",
-            alt: "Another special moment"
-        },
-        {
-            src: "https://via.placeholder.com/300x300?text=Photo+3",
-            alt: "A cherished memory"
-        }
-    ]
+    signature: "nom nom nom,\nSneha",
+    photos: []
 };
 
 // Animation state management
@@ -181,53 +171,54 @@ document.addEventListener('selectstart', (e) => {
  * OPTIONAL: Dynamic Content Loading
  * ============================================
  * 
- * Uncomment the function below and call it in DOMContentLoaded
- * to populate the letter content from the letterConfig object above
+ * This function populates the letter content from the letterConfig object above
  * 
  * This is an alternative to editing the HTML directly
  */
 
-/*
 function populateLetterContent() {
     const letterTextDiv = document.querySelector('.letter-text');
     const letterPhotosDiv = document.querySelector('.letter-photos');
     
     // Clear existing content
-    letterTextDiv.innerHTML = '';
-    letterPhotosDiv.innerHTML = '';
+    if (letterTextDiv) {
+        letterTextDiv.innerHTML = '';
+        
+        // Add greeting
+        const greeting = document.createElement('p');
+        greeting.className = 'greeting';
+        greeting.textContent = letterConfig.greeting;
+        letterTextDiv.appendChild(greeting);
+        
+        // Add paragraphs
+        letterConfig.paragraphs.forEach(text => {
+            const p = document.createElement('p');
+            p.textContent = text;
+            letterTextDiv.appendChild(p);
+        });
+        
+        // Add signature
+        const signature = document.createElement('p');
+        signature.className = 'signature';
+        signature.innerHTML = letterConfig.signature.replace(/\n/g, '<br>');
+        letterTextDiv.appendChild(signature);
+    }
     
-    // Add greeting
-    const greeting = document.createElement('p');
-    greeting.className = 'greeting';
-    greeting.textContent = letterConfig.greeting;
-    letterTextDiv.appendChild(greeting);
-    
-    // Add paragraphs
-    letterConfig.paragraphs.forEach(text => {
-        const p = document.createElement('p');
-        p.textContent = text;
-        letterTextDiv.appendChild(p);
-    });
-    
-    // Add signature
-    const signature = document.createElement('p');
-    signature.className = 'signature';
-    signature.innerHTML = letterConfig.signature.replace(/\n/g, '<br>');
-    letterTextDiv.appendChild(signature);
-    
-    // Add photos
-    letterConfig.photos.forEach(photo => {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'photo-wrapper';
-        const img = document.createElement('img');
-        img.src = photo.src;
-        img.alt = photo.alt;
-        img.className = 'letter-photo';
-        wrapper.appendChild(img);
-        letterPhotosDiv.appendChild(wrapper);
-    });
+    // Add photos only if photos div exists and there are photos to add
+    if (letterPhotosDiv && letterConfig.photos && letterConfig.photos.length > 0) {
+        letterPhotosDiv.innerHTML = '';
+        letterConfig.photos.forEach(photo => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'photo-wrapper';
+            const img = document.createElement('img');
+            img.src = photo.src;
+            img.alt = photo.alt;
+            img.className = 'letter-photo';
+            wrapper.appendChild(img);
+            letterPhotosDiv.appendChild(wrapper);
+        });
+    }
 }
 
-// Uncomment to use dynamic content loading:
-// document.addEventListener('DOMContentLoaded', populateLetterContent);
-*/
+// Use dynamic content loading from letterConfig:
+document.addEventListener('DOMContentLoaded', populateLetterContent);

@@ -12,7 +12,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
     padding: 20px;
 }
 
@@ -20,10 +21,11 @@ body {
     position: relative;
     width: 100%;
     max-width: 800px;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px 0;
 }
 
 /* Envelope Styles */
@@ -167,7 +169,9 @@ body {
 .letter-container {
     position: absolute;
     width: 90%;
-    max-width: 700px;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
     opacity: 0;
     pointer-events: none;
     transform: translateY(100px) scale(0.8);
@@ -243,7 +247,7 @@ body {
 
 /* Letter Content */
 .letter-content {
-    padding: 50px 40px;
+    padding: 40px 30px;
     background: 
         repeating-linear-gradient(
             0deg,
@@ -253,9 +257,10 @@ body {
             rgba(200, 180, 160, 0.1) 30px
         ),
         #fefefe;
-    min-height: 500px;
+    min-height: 400px;
     opacity: 0;
     transition: opacity 0.8s ease 0.5s;
+    box-sizing: border-box;
 }
 
 .letter-content.visible {
@@ -377,8 +382,10 @@ body {
     transition: all 0.3s ease;
     opacity: 0;
     animation: fadeInButton 0.6s ease forwards;
-    animation-delay: 3.2s;
+    animation-delay: 2.5s;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 10;
 }
 
 @keyframes fadeInButton {
@@ -425,8 +432,12 @@ body {
     }
 
     .letter-content {
-        padding: 35px 25px;
+        padding: 30px 20px;
         font-size: 16px;
+    }
+    
+    .letter-container {
+        max-width: 90%;
     }
 
     .letter-text {
@@ -464,7 +475,11 @@ body {
     }
 
     .letter-content {
-        padding: 30px 20px;
+        padding: 25px 15px;
+    }
+    
+    .letter-container {
+        max-width: 95%;
     }
 
     .letter-text {
