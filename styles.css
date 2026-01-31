@@ -1,0 +1,473 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(135deg, #f5f0e8 0%, #e8ddd4 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Envelope Styles */
+.envelope-wrapper {
+    position: absolute;
+    z-index: 10;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.envelope-wrapper.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.9);
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 200px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.envelope:active {
+    transform: scale(0.98);
+}
+
+.envelope:focus {
+    outline: 3px solid rgba(139, 115, 85, 0.5);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.envelope-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #d4c5b0 0%, #c4b5a0 100%);
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15), 
+                0 2px 4px rgba(0, 0, 0, 0.1);
+    /* Add a subtle inner triangle to show the flap area */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-back::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(135deg, rgba(196, 181, 160, 0.3) 0%, transparent 100%);
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    pointer-events: none;
+}
+
+.envelope-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    perspective: 1000px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(135deg, #e8ddd4 0%, #d4c5b0 100%);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 2;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+    /* Triangle shape using clip-path */
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    border-radius: 0;
+}
+
+.envelope-flap.open {
+    transform: rotateX(-180deg);
+}
+
+/* Heart Sticker - positioned at the triangle point */
+.heart-sticker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 32px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    z-index: 3;
+    animation: heartBeat 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+.heart-sticker.hidden {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5) rotate(180deg);
+}
+
+/* Optional: Add a subtle glow to the heart */
+.heart-sticker::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, rgba(255, 182, 193, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    animation: heartGlow 2s ease-in-out infinite;
+}
+
+@keyframes heartGlow {
+    0%, 100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+/* Letter Container */
+.letter-container {
+    position: absolute;
+    width: 90%;
+    max-width: 700px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(100px) scale(0.8);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 5;
+}
+
+.letter-container.visible {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0) scale(1);
+}
+
+.letter {
+    position: relative;
+    background: #fefefe;
+    border-radius: 8px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2),
+                0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 0;
+    transform-origin: center;
+    overflow: hidden;
+}
+
+/* Letter Animation States */
+.letter.folded {
+    transform: translateY(-150px) scaleY(0.3);
+    opacity: 0;
+}
+
+.letter.unfolding {
+    animation: unfoldLetter 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.letter.folding {
+    animation: foldLetter 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.letter.unfolded {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+@keyframes unfoldLetter {
+    0% {
+        transform: translateY(-150px) scaleY(0.3) scaleX(0.95);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(-50px) scaleY(0.6) scaleX(0.98);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(0) scaleY(1) scaleX(1);
+        opacity: 1;
+    }
+}
+
+@keyframes foldLetter {
+    0% {
+        transform: translateY(0) scaleY(1) scaleX(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-50px) scaleY(0.6) scaleX(0.98);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-150px) scaleY(0.3) scaleX(0.95);
+        opacity: 0;
+    }
+}
+
+/* Letter Content */
+.letter-content {
+    padding: 50px 40px;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 29px,
+            rgba(200, 180, 160, 0.1) 29px,
+            rgba(200, 180, 160, 0.1) 30px
+        ),
+        #fefefe;
+    min-height: 500px;
+    opacity: 0;
+    transition: opacity 0.8s ease 0.5s;
+}
+
+.letter-content.visible {
+    opacity: 1;
+}
+
+.letter-text {
+    margin-bottom: 40px;
+    line-height: 1.8;
+    color: #3a3a3a;
+    font-size: 18px;
+}
+
+.letter-text p {
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeInText 0.6s ease forwards;
+}
+
+.letter-text p:nth-child(1) { animation-delay: 1.2s; }
+.letter-text p:nth-child(2) { animation-delay: 1.4s; }
+.letter-text p:nth-child(3) { animation-delay: 1.6s; }
+.letter-text p:nth-child(4) { animation-delay: 1.8s; }
+.letter-text p:nth-child(5) { animation-delay: 2.0s; }
+.letter-text p:nth-child(6) { animation-delay: 2.2s; }
+
+@keyframes fadeInText {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.greeting {
+    font-size: 24px;
+    font-weight: bold;
+    color: #5a4a3a;
+    margin-bottom: 30px !important;
+}
+
+.signature {
+    margin-top: 40px !important;
+    font-style: italic;
+    color: #6a5a4a;
+}
+
+/* Photos */
+.letter-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+    padding: 20px 0;
+}
+
+.photo-wrapper {
+    position: relative;
+    opacity: 0;
+    animation: fadeInPhoto 0.8s ease forwards;
+    animation-delay: 2.4s;
+}
+
+.photo-wrapper:nth-child(2) {
+    animation-delay: 2.6s;
+}
+
+.photo-wrapper:nth-child(3) {
+    animation-delay: 2.8s;
+}
+
+.photo-wrapper:nth-child(4) {
+    animation-delay: 3.0s;
+}
+
+@keyframes fadeInPhoto {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.letter-photo {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15),
+                0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #f5f5f5;
+    display: block;
+}
+
+.letter-photo:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2),
+                0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Close Button */
+.close-letter-btn {
+    display: block;
+    margin: 40px auto 0;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #d4c5b0 0%, #c4b5a0 100%);
+    color: #5a4a3a;
+    border: none;
+    border-radius: 25px;
+    font-family: 'Georgia', serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: fadeInButton 0.6s ease forwards;
+    animation-delay: 3.2s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeInButton {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-letter-btn:hover {
+    background: linear-gradient(135deg, #c4b5a0 0%, #b4a590 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.close-letter-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.close-letter-btn:focus {
+    outline: 3px solid rgba(139, 115, 85, 0.5);
+    outline-offset: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .envelope {
+        width: 240px;
+        height: 170px;
+    }
+
+    .heart-sticker {
+        font-size: 28px;
+    }
+
+    .heart-sticker::before {
+        width: 35px;
+        height: 35px;
+    }
+
+    .letter-content {
+        padding: 35px 25px;
+        font-size: 16px;
+    }
+
+    .letter-text {
+        font-size: 16px;
+    }
+
+    .greeting {
+        font-size: 22px;
+    }
+
+    .letter-photos {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .close-letter-btn {
+        padding: 10px 25px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .envelope {
+        width: 200px;
+        height: 145px;
+    }
+
+    .heart-sticker {
+        font-size: 24px;
+    }
+
+    .heart-sticker::before {
+        width: 30px;
+        height: 30px;
+    }
+
+    .letter-content {
+        padding: 30px 20px;
+    }
+
+    .letter-text {
+        font-size: 15px;
+    }
+}

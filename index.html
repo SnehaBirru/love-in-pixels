@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love in Pixels - A Digital Letter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Envelope -->
+        <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Click to open the letter">
+                <div class="envelope-back"></div>
+                <div class="envelope-front">
+                    <div class="envelope-flap" id="envelopeFlap"></div>
+                    <div class="heart-sticker" id="heartSticker">❤️</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Letter Container -->
+        <div class="letter-container" id="letterContainer">
+            <div class="letter" id="letter">
+                <!-- Letter Content -->
+                <div class="letter-content" id="letterContent">
+                    <!-- 
+                        REPLACE THE TEXT BELOW WITH YOUR OWN MESSAGE
+                        You can format it with <p> tags for paragraphs
+                    -->
+                    <div class="letter-text">
+                        <p class="greeting">My Dearest,</p>
+                        <p>This is a placeholder message. Replace this entire section with your heartfelt words.</p>
+                        <p>You can add multiple paragraphs here. Each paragraph will be beautifully styled and fade in gently.</p>
+                        <p>Let your words flow naturally, and they will be presented with care and warmth.</p>
+                        <p class="signature">With all my love,<br>Your Name</p>
+                    </div>
+
+                    <!-- 
+                        REPLACE THE IMAGES BELOW WITH YOUR OWN PHOTOS
+                        Update the src attributes and alt text
+                        You can add 2-4 images total
+                    -->
+                    <div class="letter-photos">
+                        <div class="photo-wrapper">
+                            <img src="https://via.placeholder.com/300x300?text=Photo+1" alt="A beautiful memory" class="letter-photo">
+                        </div>
+                        <div class="photo-wrapper">
+                            <img src="https://via.placeholder.com/300x300?text=Photo+2" alt="Another special moment" class="letter-photo">
+                        </div>
+                        <div class="photo-wrapper">
+                            <img src="https://via.placeholder.com/300x300?text=Photo+3" alt="A cherished memory" class="letter-photo">
+                        </div>
+                    </div>
+
+                    <!-- Close Button -->
+                    <button class="close-letter-btn" id="closeBtn" aria-label="Close the letter">
+                        Close letter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
