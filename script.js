@@ -1,16 +1,3 @@
-/**
- * ============================================
- * CONTENT CONFIGURATION
- * ============================================
- * 
- * OPTION 1: Edit the HTML directly (see index.html)
- * 
- * OPTION 2: Use the letterConfig object below to dynamically populate content
- * Uncomment the code at the bottom of this file to use this method
- * 
- * Replace the placeholder values with your own content:
- */
-
 const letterConfig = {
     greeting: "Dear Kuttybaby,",
     paragraphs: [
